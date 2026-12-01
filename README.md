@@ -1,5 +1,7 @@
 This chart was created by Kompose
 ## GETTING STARTED
+
 - Copy everything in secrets-example into secrets folder
-- Execute install.sh
-- Profit?
+- Create a cloudflare tunnel and copy it's token into cloudflare-secrets.yaml's tunnel-token
+- Create a cloudflare api dns and copy it's token into cloudflare-secrets.yaml's api-token
+- make sure to create a route for <*.DOMAIN_NAME> which has a "service URL" set to "https://lestounes-traefik:443" and disable  tls verification so traefik's tls work
