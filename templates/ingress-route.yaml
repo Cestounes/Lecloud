@@ -1,0 +1,28 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    name: {{ printf "%s-traefik" .Release.Name | quote }}
+  name: {{ printf "%s-traefik" .Release.Name | quote }}
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: {{ printf "Host(`%s.%s`)" .Values.APP_NAME .Values.APP_DOMAIN | quote }}
+      kind: Rule
+      services:
+        - name: {{ .Values.APP_NAME }}
+          port: {{ .Values.PORT }}
+    - match: {{ printf "Host(`traefik.%s`)" .Values.APP_DOMAIN | quote }}
+      kind: Rule
+      services:
+        - name: api@internal
+          kind: TraefikService
+      middlewares:
+        - name: dashboard-auth
+  tls:
+    certResolver: letsencrypt
+    domains:
+      - main: {{ .Values.APP_DOMAIN }}
+        sans:
+          - {{ printf "*.%s" .Values.APP_DOMAIN | quote }}
