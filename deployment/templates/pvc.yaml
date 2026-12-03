@@ -4,6 +4,7 @@ metadata:
   name: app-data
   # annotations:
   #   helm.sh/resource-policy: keep
+  namespace: {{ .Release.Namespace }}
 spec:
   accessModes:
     - ReadWriteOnce
