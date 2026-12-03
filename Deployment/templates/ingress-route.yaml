@@ -1,0 +1,33 @@
+{{- $cm := lookup "v1" "ConfigMap" .Release.Namespace "dns-config" -}}
+{{- if not $cm -}}
+  {{- fail "ConfigMap dns-config not found" -}}
+{{- end -}}
+{{- $host := printf "%s" (index $cm.data "APP_DOMAIN") -}}
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    name: {{ printf "%s-traefik" .Release.Name | quote }}
+  name: {{ printf "%s-traefik" .Release.Name | quote }}
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: {{ printf "Host(`%s.%s`)" .Values.APP_NAME $host | quote }}
+      kind: Rule
+      services:
+        - name: {{ .Values.APP_NAME }}
+          port: {{ .Values.PORT }}
+    - match: {{ printf "Host(`traefik.%s`)" $host | quote }}
+      kind: Rule
+      services:
+        - name: api@internal
+          kind: TraefikService
+      middlewares:
+        - name: dashboard-auth
+  tls:
+    certResolver: letsencrypt
+    domains:
+      - main: {{ $host }}
+        sans:
+          - {{ printf "*.%s" $host | quote }}

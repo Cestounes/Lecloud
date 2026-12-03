@@ -1,6 +1,6 @@
 #!/bin/sh
 
-dir="./secrets"
+dir="./secrets-config"
 
 for file in "$dir"/*; do
   [ -f "$file" ] || continue

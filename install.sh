@@ -43,4 +43,3 @@ sudo apt-get install helm
 
 
 sudo bash ./package-secrets.sh
-sudo bash ./helm-start.sh

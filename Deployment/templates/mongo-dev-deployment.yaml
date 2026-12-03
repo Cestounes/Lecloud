@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: kompose convert -c
+    kompose.version: 1.38.0 (HEAD)
+  labels:
+    app: {{ .Values.MONGO_DOMAIN }}
+  name: {{ .Values.MONGO_DOMAIN }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Values.MONGO_DOMAIN }}
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: kompose convert -c
+        kompose.version: 1.38.0 (HEAD)
+      labels:
+        app: {{ .Values.MONGO_DOMAIN }}
+    spec:
+      containers:
+        - env:
+            - name: MONGO_INITDB_DATABASE
+              value: {{ .Values.MONGO_DB }}
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: mongo_password
+            - name: MONGO_INITDB_ROOT_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: mongo_username
+          image: mongo
+          name: {{ .Values.MONGO_DOMAIN }}
+          ports:
+            - containerPort: 27017
+              protocol: TCP
+          volumeMounts:
+            - name: db-data
+              mountPath: /data/db
+      volumes:
+        - name: db-data
+          persistentVolumeClaim:
+            claimName: app-data
+      restartPolicy: Always
+      securityContext:
+        runAsUser: 999
