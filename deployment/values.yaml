@@ -9,7 +9,6 @@ MONGO_DB: "lestounes"
 #APP
 APP_NAME: "lestounes"
 DEBUG_LEVEL: "DEBUG"
-APP_DOMAIN: "UNKNOWN.UNSET"
 
 
 # TRAEFIK
