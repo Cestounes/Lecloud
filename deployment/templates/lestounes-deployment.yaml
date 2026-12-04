@@ -46,7 +46,7 @@ spec:
                 secretKeyRef:
                   name: app-secrets
                   key: mongo_username
-          image: ghcr.io/cestounes/lestounes:v.0.1.2
+          image: ghcr.io/cestounes/lestounes:v0.2.0
           name: lestounes
           ports:
             - containerPort: {{ .Values.PORT }}
