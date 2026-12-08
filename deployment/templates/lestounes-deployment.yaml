@@ -25,6 +25,8 @@ spec:
         - env:
             - name: DEBUG_LEVEL
               value: {{ .Values.DEBUG_LEVEL }}
+            - name: MUSIC_ROOT
+              value: {{ .Values.MUSIC_ROOT }}
             - name: MONGO_AUTHSOURCE
               valueFrom:
                 secretKeyRef:
@@ -40,7 +42,7 @@ spec:
                   name: app-secrets
                   key: mongo_password
             - name: MONGO_PORT
-              value: "{{ .Values.MONGO_PORT }}"
+              value: {{ .Values.MONGO_PORT }}
             - name: MONGO_USERNAME
               valueFrom:
                 secretKeyRef:
