@@ -42,7 +42,7 @@ spec:
                   name: app-secrets
                   key: mongo_password
             - name: MONGO_PORT
-              value: {{ .Values.MONGO_PORT }}
+              value: "{{ .Values.MONGO_PORT }}"
             - name: MONGO_USERNAME
               valueFrom:
                 secretKeyRef:
