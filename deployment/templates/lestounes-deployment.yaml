@@ -51,4 +51,11 @@ spec:
           ports:
             - containerPort: {{ .Values.PORT }}
               protocol: TCP
+          volumeMounts:
+            - name: music-library
+              mountPath: /music/library
+      volumes:
+        - name: music-library
+          persistentVolumeClaim:
+            claimName: music-library
       restartPolicy: Always
