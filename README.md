@@ -1,4 +1,6 @@
-This chart was created by Kompose
+
+## REQUIREMENTS
+- you need atleast 25GB of space so instances don't crash.
 ## GETTING STARTED
 
 - Copy everything in secrets-example into secrets folder
