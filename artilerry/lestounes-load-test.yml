@@ -1,0 +1,61 @@
+# Load test for Lestounes (Mestounes backend).
+config:
+  target: "https://lestounes.YOUR_DOMAIN"
+  phases:
+    - name: Warm-up
+      duration: 5
+      arrivalRate: 1
+      rampTo: 3
+    - name: Sustained
+      duration: 10
+      arrivalRate: 3
+  variables:
+    username: "adam"
+    password: "test1234"
+  plugins:
+    ensure: {}
+    expect: {}
+  ensure:
+    thresholds:
+      - http.response_time.p95: 500
+    maxErrorRate: 1
+
+scenarios:
+  - name: "Login then browse library"
+    flow:
+      # Login returns the JWT as the raw response body (plain text, not JSON)
+      - post:
+          url: "/api/v1/users/auth/public/login"
+          json:
+            username: "{{ username }}"
+            password: "{{ password }}"
+          capture:
+            - regexp: "(.+)"
+              as: "token"
+          expect:
+            - statusCode: 200
+      - think: 1
+      - get:
+          url: "/api/v1/library/track"
+          headers:
+            Authorization: "Bearer {{ token }}"
+          expect:
+            - statusCode: 200
+      - get:
+          url: "/api/v1/library/track?title=a&pageNbLimit=10"
+          headers:
+            Authorization: "Bearer {{ token }}"
+          expect:
+            - statusCode: 200
+      - get:
+          url: "/api/v1/library/track?updatedSince=2026-01-01T00:00:00Z"
+          headers:
+            Authorization: "Bearer {{ token }}"
+          expect:
+            - statusCode: 200
+      - get:
+          url: "/api/v1/library/playlist"
+          headers:
+            Authorization: "Bearer {{ token }}"
+          expect:
+            - statusCode: 200
