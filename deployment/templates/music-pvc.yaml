@@ -1,3 +1,8 @@
+{{- $cm := lookup "v1" "ConfigMap" .Release.Namespace "music-config" -}}
+{{- if not $cm -}}
+  {{- fail "ConfigMap music-config not found" -}}
+{{- end -}}
+{{- $storage := printf "%s" (index $cm.data "MUSIC_STORAGE") -}}
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -11,4 +16,4 @@ spec:
   storageClassName: local-path
   resources:
     requests:
-      storage: 50Gi
+      storage: {{ $storage }}
