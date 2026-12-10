@@ -50,6 +50,9 @@ spec:
                   key: mongo_username
           image: ghcr.io/cestounes/lestounes:v0.4.0
           name: lestounes
+          resources:
+            limits:
+              ephemeral-storage: "5Gi"
           ports:
             - containerPort: {{ .Values.PORT }}
               protocol: TCP
