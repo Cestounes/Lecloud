@@ -26,6 +26,13 @@ spec:
           kind: TraefikService
       middlewares:
         - name: dashboard-auth
+    - match: {{ printf "Host(`airflow.%s`)" $host | quote }}
+      kind: Rule
+      services:
+        - name: {{ printf "%s-api-server" .Release.Name | quote }}
+          port: 8080
+      middlewares:
+        - name: dashboard-auth
   tls:
     certResolver: letsencrypt
     domains:

@@ -11,7 +11,39 @@ APP_NAME: "lestounes"
 DEBUG_LEVEL: "DEBUG"
 MUSIC_ROOT: "/music/library/Music"
 
-
+# AIRFLOW
+airflow:
+  enabled: true
+  images:
+    airflow:
+      repository: ghcr.io/cestounes/lesdonnees
+      tag: "v0.0.2"
+      pullPolicy: IfNotPresent
+  apiServer:
+    enabled: true
+  extraEnv: |
+    - name: MONGO_DOMAIN
+      value: "mongo-dev"
+    - name: MONGO_DB
+      value: "lestounes"
+    - name: MONGO_PORT
+      value: "27017"
+    - name: MONGO_USERNAME
+      valueFrom:
+        secretKeyRef:
+          name: app-secrets
+          key: mongo_username
+    - name: MONGO_PASSWORD
+      valueFrom:
+        secretKeyRef:
+          name: app-secrets
+          key: mongo_password
+    - name: MONGO_AUTHSOURCE
+      valueFrom:
+        secretKeyRef:
+          name: app-secrets
+          key: mongo_authsource
+  
 # TRAEFIK
 traefik:
   providers:
