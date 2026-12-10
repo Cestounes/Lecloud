@@ -21,6 +21,12 @@ airflow:
       pullPolicy: IfNotPresent
   apiServer:
     enabled: true
+  createUserJob:
+    useHelmHooks: false
+    applyCustomEnv: false
+  migrateDatabaseJob:
+    useHelmHooks: false
+    applyCustomEnv: false
   extraEnv: |
     - name: MONGO_DOMAIN
       value: "mongo-dev"
