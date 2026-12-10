@@ -37,6 +37,9 @@ spec:
                   key: mongo_username
           image: mongo
           name: {{ .Values.MONGO_DOMAIN }}
+          resources:
+            limits:
+              ephemeral-storage: "5Gi"
           ports:
             - containerPort: 27017
               protocol: TCP
