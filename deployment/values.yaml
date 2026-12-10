@@ -9,6 +9,7 @@ MONGO_DB: "lestounes"
 #APP
 APP_NAME: "lestounes"
 DEBUG_LEVEL: "DEBUG"
+MUSIC_ROOT: "/music/library/Music"
 
 
 # TRAEFIK

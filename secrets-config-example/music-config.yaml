@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: music-config
+data:
+  MUSIC_STORAGE: 5Gi
+  

@@ -25,6 +25,8 @@ spec:
         - env:
             - name: DEBUG_LEVEL
               value: {{ .Values.DEBUG_LEVEL }}
+            - name: MUSIC_ROOT
+              value: {{ .Values.MUSIC_ROOT }}
             - name: MONGO_AUTHSOURCE
               valueFrom:
                 secretKeyRef:
@@ -48,7 +50,17 @@ spec:
                   key: mongo_username
           image: ghcr.io/cestounes/lestounes:v0.4.0
           name: lestounes
+          resources:
+            limits:
+              ephemeral-storage: "5Gi"
           ports:
             - containerPort: {{ .Values.PORT }}
               protocol: TCP
+          volumeMounts:
+            - name: music-library
+              mountPath: /music/library
+      volumes:
+        - name: music-library
+          persistentVolumeClaim:
+            claimName: music-library
       restartPolicy: Always
