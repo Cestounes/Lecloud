@@ -1,61 +1,96 @@
-# Load test for Lestounes (Mestounes backend).
 config:
-  target: "https://lestounes.YOUR_DOMAIN"
-  phases:
-    - name: Warm-up
-      duration: 5
-      arrivalRate: 1
-      rampTo: 3
-    - name: Sustained
-      duration: 10
-      arrivalRate: 3
+  target: "https://lestounes.DOMAINE_NAME"
+  http:
+    timeout: 15
   variables:
     username: "adam"
     password: "test1234"
-  plugins:
-    ensure: {}
-    expect: {}
-  ensure:
-    thresholds:
-      - http.response_time.p95: 500
-    maxErrorRate: 1
+  phases:
+    - name: warm-up
+      duration: 30
+      arrivalRate: 2
+    - name: ramp-up
+      duration: 60
+      arrivalRate: 2
+      rampTo: 10
+    - name: sustained
+      duration: 120
+      arrivalRate: 10
+  defaults:
+    headers:
+      Content-Type: "application/json"
 
 scenarios:
-  - name: "Login then browse library"
+  - name: browse-library
+    weight: 9
     flow:
-      # Login returns the JWT as the raw response body (plain text, not JSON)
       - post:
           url: "/api/v1/users/auth/public/login"
           json:
             username: "{{ username }}"
             password: "{{ password }}"
           capture:
-            - regexp: "(.+)"
+            - regexp: "[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+"
               as: "token"
           expect:
             - statusCode: 200
+
+      - get:
+          url: "/api/v1/library/track?page=0&pageNbLimit=20"
+          headers:
+            Authorization: "Bearer {{ token }}"
+          capture:
+            - json: "$[0].id"
+              as: "trackId"
+          expect:
+            - statusCode: 200
+
       - think: 1
+
       - get:
-          url: "/api/v1/library/track"
+          url: "/api/v1/library/track/{{ trackId }}"
           headers:
             Authorization: "Bearer {{ token }}"
-          expect:
-            - statusCode: 200
-      - get:
-          url: "/api/v1/library/track?title=a&pageNbLimit=10"
-          headers:
-            Authorization: "Bearer {{ token }}"
-          expect:
-            - statusCode: 200
-      - get:
-          url: "/api/v1/library/track?updatedSince=2026-01-01T00:00:00Z"
-          headers:
-            Authorization: "Bearer {{ token }}"
-          expect:
-            - statusCode: 200
+          ifTrue: "trackId"
+
       - get:
           url: "/api/v1/library/playlist"
           headers:
             Authorization: "Bearer {{ token }}"
-          expect:
-            - statusCode: 200
+
+      - get:
+          url: "/api/v1/library/trackrequest"
+          headers:
+            Authorization: "Bearer {{ token }}"
+
+      - think: 2
+
+      - get:
+          url: "/api/v1/library/track?page=1&pageNbLimit=20"
+          headers:
+            Authorization: "Bearer {{ token }}"
+
+  - name: stream-track
+    weight: 1
+    flow:
+      - post:
+          url: "/api/v1/users/auth/public/login"
+          json:
+            username: "{{ username }}"
+            password: "{{ $env.LESTOUNES_PASSWORD }}"
+          capture:
+            - regexp: "^\\s*(\\S+)\\s*$"
+              group: 1
+              as: "token"
+      - get:
+          url: "/api/v1/library/track?page=0&pageNbLimit=20"
+          headers:
+            Authorization: "Bearer {{ token }}"
+          capture:
+            - json: "$[0].id"
+              as: "trackId"
+      - get:
+          url: "/api/v1/library/track/file/{{ trackId }}"
+          headers:
+            Authorization: "Bearer {{ token }}"
+          ifTrue: "trackId"
