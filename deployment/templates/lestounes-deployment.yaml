@@ -48,7 +48,7 @@ spec:
                 secretKeyRef:
                   name: app-secrets
                   key: mongo_username
-          image: ghcr.io/cestounes/lestounes:v0.4.1
+          image: ghcr.io/cestounes/lestounes:v0.4.2
           name: lestounes
           resources:
             limits:
