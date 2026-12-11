@@ -2,5 +2,8 @@ dependencies:
 - name: traefik
   repository: https://traefik.github.io/charts
   version: 43.0.0
-digest: sha256:f203480d21035ba23a42fc9ae9a18c452735bed38f3c2172a950429cb95501bb
-generated: "2026-11-30T13:33:32.300636576-05:00"
+- name: airflow
+  repository: https://airflow.apache.org
+  version: 1.22.0
+digest: sha256:c1df2895d8c15611f2b4d65a4f1a079830f790450588b7aa840d38cef04af560
+generated: "2026-12-10T10:54:05.556573662-05:00"

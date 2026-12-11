@@ -10,3 +10,7 @@ dependencies:
   - name: traefik
     version: "v43.0.0"
     repository: "https://traefik.github.io/charts"
+  - name: airflow
+    version: "1.22.0"
+    repository: "https://airflow.apache.org"
+    condition: airflow.enabled
