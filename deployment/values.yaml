@@ -17,7 +17,7 @@ airflow:
   images:
     airflow:
       repository: ghcr.io/cestounes/lesdonnees
-      tag: "v0.0.2"
+      tag: "v0.0.3"
       pullPolicy: IfNotPresent
   apiServer:
     enabled: true
