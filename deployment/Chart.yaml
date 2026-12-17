@@ -1,6 +1,6 @@
 name: lestounes-app
 description: Deployment of the lestounes-app
-version: 0.1.3
+version: 0.1.4
 apiVersion: v2
 keywords:
   - lestounes-app
