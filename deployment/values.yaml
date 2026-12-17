@@ -17,7 +17,7 @@ airflow:
   images:
     airflow:
       repository: ghcr.io/cestounes/lesdonnees
-      tag: latest
+      tag: "v0.0.6"
   apiServer:
     enabled: true
   createUserJob:
