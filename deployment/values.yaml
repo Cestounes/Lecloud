@@ -18,7 +18,6 @@ airflow:
     airflow:
       repository: ghcr.io/cestounes/lesdonnees
       tag: latest
-      pullPolicy: IfNotPresent
   apiServer:
     enabled: true
   createUserJob:
